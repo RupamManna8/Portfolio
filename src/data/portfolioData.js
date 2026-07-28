@@ -66,6 +66,7 @@ export const projects = [
     stack: ["LangChain", "FastAPI", "WebSockets", "Redis", "React", "OpenCV"],
     highlights: ["Multimodal AI analysis", "Sub-100ms latency", "95% accuracy scoring"],
     color: "#D4AF37",
+
   },
   {
     num: "02",

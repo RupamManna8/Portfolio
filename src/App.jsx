@@ -17,13 +17,13 @@ export default function App() {
       <GlobalStyles />
 
       <ScrollProgress />
-      <div id="navbar-placeholder" 
+      <div id="navbar-placeholder"
         style={{
           position: "fixed",
           top: 16,
           left: 0,
           width: "100%",
-          minWidth:"100%",
+          minWidth: "100%",
           height: "200px",
           display: "flex",
           justifyContent: "center",
@@ -31,9 +31,9 @@ export default function App() {
           pointerEvents: "none",
         }}
       >
-         <div style={{ pointerEvents: "auto" }}>
-           <Navbar />
-         </div>
+        <div style={{ pointerEvents: "auto" }}>
+          <Navbar />
+        </div>
       </div>
 
       <main>

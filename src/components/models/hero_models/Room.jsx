@@ -1,71 +1,101 @@
-import React, { useEffect, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
-import { useGLTF, useTexture } from "@react-three/drei";
-import * as THREE from "three";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { useFrame, useLoader, useThree } from "@react-three/fiber";
+import { MathUtils } from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import modelUrl from "../../../models/optimized-room.glb?url";
 
-export default function Room({ scale = 1, position = [0, 0, 0], baseRotationY = 0 }) {
-  const { scene } = useGLTF(modelUrl);
-  const matTex = useTexture("/images/textures/mat1.png");
-  const groupRef = useRef(null);
+const restingX = 0.18;
+const restingY = -0.46;
 
-  useFrame((state, delta) => {
-    if (!groupRef.current) return;
-    const targetY = baseRotationY + THREE.MathUtils.clamp(state.pointer.x * 1.008, -0.82, 0.82);
-    const targetX = THREE.MathUtils.clamp(state.pointer.y * 0.432, -0.42, 0.42);
-    groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetY, 14 * delta);
-    groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetX, 14 * delta);
-  });
+const roomSurfaces = [
+  [/^body1/, 0x403027],
+  [/^table_/, 0x624429],
+  [/^cabin|pillows|window_/, 0x69442b],
+  [/^lamp_white|handls|radiator/, 0x9b7652],
+  [/^emis/, 0xeab878, 0xcd771e, 0.75],
+  [/^window4/, 0xba8d63, 0x9d5524, 0.26],
+  [/^monitor|keyboard|lamp_bl|comp_/, 0x262227],
+  [/^red_|railing/, 0xbb8255],
+];
+
+export default function Room({ scale, position, interactive, stageRef }) {
+  const { scene } = useLoader(GLTFLoader, modelUrl);
+  const invalidate = useThree((state) => state.invalidate);
+  const room = useRef(null);
+  const target = useRef({ x: restingX, y: restingY });
+
+  useLayoutEffect(() => {
+    const originals = new Map();
+    const finishes = new Map();
+
+    scene.traverse((mesh) => {
+      if (!mesh.isMesh) return;
+      const finish = roomSurfaces.find(([pattern]) => pattern.test(mesh.name));
+      const [, color = 0x453934, emissive = 0x000000, intensity = 0] = finish ?? [];
+      const original = mesh.material;
+      let surfaces = finishes.get(original);
+      if (!surfaces) {
+        surfaces = new Map();
+        finishes.set(original, surfaces);
+      }
+      if (!surfaces.has(finish)) {
+        const material = original.clone();
+        material.color.setHex(color);
+        material.emissive.setHex(emissive);
+        material.emissiveIntensity = intensity;
+        surfaces.set(finish, material);
+      }
+      originals.set(mesh, original);
+      mesh.material = surfaces.get(finish);
+    });
+    invalidate();
+
+    return () => {
+      originals.forEach((material, mesh) => { mesh.material = material; });
+      finishes.forEach((surfaces) => surfaces.forEach((material) => material.dispose()));
+    };
+  }, [scene, invalidate]);
 
   useEffect(() => {
-    if (!scene) return;
-    scene.traverse((child) => {
-      if (child.isMesh) {
-        const nameLower = (child.name || "").toLowerCase();
-        if (nameLower.includes("desk") || nameLower.includes("table") || nameLower.includes("floor") || nameLower.includes("wall") || nameLower.includes("room")) {
-          child.castShadow = true;
-          child.receiveShadow = true;
-        }
-        if (child.material) {
-          child.material.needsUpdate = true;
-          if (child.material.map == null) child.material.map = matTex;
-          if (typeof child.material.roughness === "number") child.material.roughness = Math.max(0.35, child.material.roughness);
-          // subtle golden emissive tint to warm up highlights
-          try {
-            if (child.material.emissive !== undefined) {
-              child.material.emissive = new THREE.Color(0x2b1606);
-              if (child.material.emissiveIntensity === undefined) child.material.emissiveIntensity = 0.08;
-              else child.material.emissiveIntensity = Math.max(0.06, child.material.emissiveIntensity);
-            }
-          } catch (e) {
-            // ignore materials that don't support emissive
-          }
+    if (!interactive) return;
+    const stage = stageRef.current;
+    const move = (event) => {
+      if (event.pointerType === "touch") return;
+      const bounds = stage.getBoundingClientRect();
+      target.current.x = restingX + (0.5 - (event.clientY - bounds.top) / bounds.height) * 0.22;
+      target.current.y = restingY + ((event.clientX - bounds.left) / bounds.width - 0.5) * 0.42;
+      invalidate();
+    };
+    const reset = () => {
+      target.current.x = restingX;
+      target.current.y = restingY;
+      invalidate();
+    };
 
-          // If this mesh appears to be the desk/table, recolor it to a light black tone
-          try {
-            const name = (child.name || "").toLowerCase();
-            const matName = (child.material.name || "").toLowerCase();
-            if (
-              name.includes("desk") ||
-              name.includes("table") ||
-              matName.includes("desk") ||
-              matName.includes("table") ||
-              matName.includes("wood")
-            ) {
-              if (child.material.color) child.material.color = new THREE.Color(0x111113); // light black
-              if (typeof child.material.roughness === "number") child.material.roughness = Math.min(0.9, child.material.roughness + 0.15);
-              if (child.material.metalness !== undefined) child.material.metalness = Math.max(0, child.material.metalness - 0.15);
-            }
-          } catch (e) {
-            // ignore
-          }
-        }
-      }
-    });
-  }, [scene, matTex]);
+    stage.addEventListener("pointermove", move);
+    stage.addEventListener("pointerleave", reset);
+    return () => {
+      stage.removeEventListener("pointermove", move);
+      stage.removeEventListener("pointerleave", reset);
+      reset();
+    };
+  }, [interactive, invalidate, stageRef]);
+
+  useFrame((_, delta) => {
+    const rotation = room.current.rotation;
+    const { x, y } = target.current;
+    if (Math.abs(rotation.x - x) + Math.abs(rotation.y - y) < 0.001) {
+      rotation.x = x;
+      rotation.y = y;
+      return;
+    }
+    rotation.x = MathUtils.damp(rotation.x, x, 12, Math.min(delta, 1 / 30));
+    rotation.y = MathUtils.damp(rotation.y, y, 12, Math.min(delta, 1 / 30));
+    invalidate();
+  });
 
   return (
-    <group ref={groupRef} scale={[scale, scale, scale]} position={position}>
+    <group ref={room} scale={scale} position={position} rotation={[restingX, restingY, 0]}>
       <primitive object={scene} dispose={null} />
     </group>
   );

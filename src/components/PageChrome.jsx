@@ -93,7 +93,7 @@ export function Navbar() {
       >
         {/* Logo */}
         <button onClick={() => goTo("hero")} style={{ background: "none", border: "none", cursor: "pointer", padding: 0, flexShrink: 0 }}>
-          <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 22, fontWeight: 300, letterSpacing: "0.08em" }}>
+          <div style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 300, letterSpacing: "0.08em" }}>
             <span className="gold-text">RM</span>
           </div>
         </button>
@@ -109,7 +109,7 @@ export function Navbar() {
                   background: "none",
                   border: "none",
                   color: "rgba(245,245,245,0.55)",
-                  fontFamily: "'Syne', sans-serif",
+                  fontFamily: "var(--font-body)",
                   fontSize: 11,
                   letterSpacing: "0.1em",
                   textTransform: "uppercase",
@@ -213,7 +213,7 @@ export function Navbar() {
                 background: "none",
                 border: "none",
                 color: "rgba(245,245,245,0.62)",
-                fontFamily: "'Syne', sans-serif",
+                fontFamily: "var(--font-body)",
                 fontSize: 12,
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",

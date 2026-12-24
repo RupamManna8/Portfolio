@@ -13,7 +13,7 @@
       content="Portfolio of Rupam Manna, an AI Systems Engineer specializing in scalable AI systems, real-time architectures, and premium digital experiences."
     />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#050505" />
     <meta name="keywords" content="Rupam Manna, AI Systems Engineer, React Developer, Full Stack Developer, Three.js, Portfolio, Creative Developer, Machine Learning, Web3, Software Engineer" />
     <meta name="author" content="Rupam Manna" />
 
@@ -54,12 +54,7 @@
     <!-- ===================== -->
     <!-- FONTS (PERFORMANCE) -->
     <!-- ===================== -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- ===================== -->
     <!-- STRUCTURED DATA (JSON-LD) -->
@@ -80,7 +75,9 @@
     <style>
       body {
         margin: 0;
-        font-family: 'Inter', sans-serif;
+        font-family: 'DM Sans', system-ui, sans-serif;
+        background: #050505;
+        color: #f5f5f5;
         -webkit-font-smoothing: antialiased;
       }
 
@@ -90,13 +87,6 @@
         flex-direction: column;
       }
 
-      .initial-loader {
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-weight: 600;
-      }
     </style>
   </head>
 
@@ -118,4 +108,3 @@
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
-

@@ -1,7 +1,6 @@
 export function GlobalStyles() {
   return (
     <style>{`
-      @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Satisfy&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400&display=swap');
 
       *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -26,7 +25,7 @@ export function GlobalStyles() {
           radial-gradient(circle at 50% 100%, rgba(255, 176, 102, 0.08) 0%, transparent 30%),
           linear-gradient(180deg, #0b0907 0%, #050505 55%, #030303 100%);
         color: var(--white);
-        font-family: 'Syne', sans-serif;
+        font-family: var(--font-body);
         overflow-x: hidden;
       }
 
@@ -35,16 +34,6 @@ export function GlobalStyles() {
       ::-webkit-scrollbar { width: 4px; }
       ::-webkit-scrollbar-track { background: #050505; }
       ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--gold), var(--orange)); border-radius: 999px; }
-
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-        pointer-events: none;
-        z-index: 0;
-        opacity: 0.3;
-      }
 
       main, footer { position: relative; z-index: 1; }
 
@@ -63,13 +52,13 @@ export function GlobalStyles() {
 
 
       .section-heading {
-        font-family: 'Cormorant Garamond', serif;
-        font-weight: 300;
-        letter-spacing: 0.04em;
+        font-family: var(--font-display);
+        font-weight: 400;
+        letter-spacing: -0.025em;
       }
 
       .eyebrow {
-        font-family: 'JetBrains Mono', monospace;
+        font-family: var(--font-mono);
         font-size: 11px;
         letter-spacing: 0.3em;
         text-transform: uppercase;
@@ -83,7 +72,7 @@ export function GlobalStyles() {
         background-clip: text;
       }
 
-      .mono { font-family: 'JetBrains Mono', monospace; }
+      .mono { font-family: var(--font-mono); }
 
       .clay-panel {
         background:
@@ -123,7 +112,7 @@ export function GlobalStyles() {
         border-radius: 14px;
         color: var(--white);
         padding: 14px 18px;
-        font-family: 'Syne', sans-serif;
+        font-family: var(--font-body);
         font-size: 14px;
         transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
         outline: none;
@@ -141,7 +130,7 @@ export function GlobalStyles() {
       .btn-outline {
         border-radius: 999px;
         padding: 14px 32px;
-        font-family: 'Syne', sans-serif;
+        font-family: var(--font-body);
         font-size: 13px;
         font-weight: 700;
         letter-spacing: 0.12em;

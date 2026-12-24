@@ -7,6 +7,9 @@ export function SmoothScrollProvider({ children }) {
   const lenisRef = useRef(null);
 
   useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (preference.matches) return;
+
     const lenis = new Lenis({
       duration: 1.1,
       lerp: 0.09,
@@ -47,7 +50,7 @@ export function SmoothScrollProvider({ children }) {
       }
 
       const element = typeof target === "string" ? document.querySelector(target) : target;
-      element?.scrollIntoView({ behavior: "smooth", block: "start" });
+      element?.scrollIntoView({ behavior: "instant", block: "start" });
     };
   }, []);
 

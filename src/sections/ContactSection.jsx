@@ -44,7 +44,7 @@ export function ContactSection() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     className="glass-panel"
-                    style={{ background: "rgba(255,176,102,0.1)", borderColor: "rgba(255,176,102,0.28)", borderRadius: 14, padding: "14px 24px", color: "#FFB066", textAlign: "center", fontFamily: "'Syne', sans-serif", fontSize: 13, letterSpacing: "0.08em" }}
+                    style={{ background: "rgba(255,176,102,0.1)", borderColor: "rgba(255,176,102,0.28)", borderRadius: 14, padding: "14px 24px", color: "#FFB066", textAlign: "center", fontFamily: "var(--font-body)", fontSize: 13, letterSpacing: "0.08em" }}
                   >
                     ✦ Message sent successfully
                   </motion.div>

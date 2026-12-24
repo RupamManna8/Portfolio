@@ -40,8 +40,8 @@ export function ServicesSection() {
               >
                 {service.icon}
               </div>
-              <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: 17, fontWeight: 600, marginBottom: 12, letterSpacing: "0.02em" }}>{service.title}</h3>
-              <p style={{ color: "rgba(245,245,245,0.56)", fontSize: 16, lineHeight: 1.8, fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontStyle: "italic" }}>{service.desc}</p>
+              <h3 style={{ fontFamily: "var(--font-body)", fontSize: 17, fontWeight: 600, marginBottom: 12, letterSpacing: "0.02em" }}>{service.title}</h3>
+              <p style={{ color: "rgba(245,245,245,0.56)", fontSize: 16, lineHeight: 1.8, fontFamily: "var(--font-display)", fontWeight: 300, fontStyle: "italic" }}>{service.desc}</p>
               <div style={{ marginTop: 24, height: 1, background: "linear-gradient(90deg, rgba(255,176,102,0.4), transparent)" }} />
             </motion.div>
           ))}

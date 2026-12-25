@@ -16,7 +16,7 @@ export default function Particles({ count }) {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial size={0.035} color={0xd4af37} transparent opacity={0.6} depthWrite={false} />
+      <pointsMaterial size={0.035} color={0x8aabc2} transparent opacity={0.6} depthWrite={false} />
     </points>
   );
 }

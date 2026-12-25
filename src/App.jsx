@@ -44,7 +44,6 @@ export default function App() {
 
         <main>
           <HeroSection sceneReady={introComplete} />
-          <div style={{ height: 1, background: "linear-gradient(90deg, transparent, rgba(255,176,102,0.18), transparent)", margin: "0 clamp(16px, 5vw, 5vw)" }} />
           <SkillsSection />
           <div style={{ height: 1, background: "linear-gradient(90deg, transparent, rgba(255,176,102,0.18), transparent)", margin: "0 clamp(16px, 5vw, 5vw)" }} />
           <ExperienceSection />

@@ -33,7 +33,7 @@ export function ContactSection() {
 
         <div style={{ display: "flex", gap: isMobile ? 30 : 60, alignItems: isMobile ? "flex-start" : "center", flexWrap: "wrap" }}>
           <motion.div {...fadeUp(0.08)} style={{ flex: isMobile ? "1 1 100%" : "1 1 340px" }}>
-            <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            <form data-avatar-sent={sent} onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               <input className="clay-input" placeholder="Your Name" value={form.name} onChange={(event) => setForm((previous) => ({ ...previous, name: event.target.value }))} required />
               <input className="clay-input" type="email" placeholder="Your Email" value={form.email} onChange={(event) => setForm((previous) => ({ ...previous, email: event.target.value }))} required />
               <textarea className="clay-input" placeholder="Tell me about your project..." value={form.message} onChange={(event) => setForm((previous) => ({ ...previous, message: event.target.value }))} rows={5} style={{ resize: "vertical" }} required />

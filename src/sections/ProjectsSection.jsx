@@ -62,7 +62,7 @@ const previews = { "01": InterviewPreview, "02": EditorPreview, "03": VisionPrev
 function ProjectCard({ project, featured }) {
   const Preview = previews[project.num];
   return (
-    <article className={`project-card${featured ? " project-card-featured" : ""}`} style={{ "--project-accent": project.color }}>
+    <article data-avatar-target className={`project-card${featured ? " project-card-featured" : ""}`} style={{ "--project-accent": project.color }}>
       <div className="project-art" aria-hidden="true">{Preview && <Preview />}</div>
       <div className="project-copy">
         <h3>{project.title}</h3>

@@ -23,7 +23,7 @@ export function ExperienceSection() {
           <div style={{ position: "absolute", left: 0, top: 0, width: 1, height: "100%", background: "linear-gradient(180deg, transparent, rgba(255,176,102,0.42), transparent)", zIndex: 0 }} />
 
           {experiences.map((experience, index) => (
-            <motion.div key={experience.year} {...fadeUp(index * 0.12)} style={{ paddingLeft: isMobile ? 24 : 40, marginBottom: isMobile ? 40 : 60, position: "relative" }}>
+            <motion.div key={experience.year} data-avatar-target {...fadeUp(index * 0.12)} style={{ paddingLeft: isMobile ? 24 : 40, marginBottom: isMobile ? 40 : 60, position: "relative" }}>
               <motion.div
                 whileInView={{ scale: [0, 1.2, 1] }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}

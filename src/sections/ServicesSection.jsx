@@ -18,10 +18,11 @@ export function ServicesSection() {
           <span className="gold-text">Services</span>
         </SectionHeading>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 24 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 24 }}>
           {services.map((service, index) => (
             <motion.div
               key={service.title}
+              data-avatar-target
               {...fadeUp(index * 0.07)}
               whileHover={{ y: -8, scale: 1.01 }}
               transition={{ duration: 0.35 }}

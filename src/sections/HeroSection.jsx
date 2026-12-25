@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useMotionValueEvent, useScroll } from "framer-motion";
 import { heroStats } from "../data/portfolioData.js";
 import { HeroBackdrop } from "../components/HeroBackdrop.jsx";
 import { useSmoothScroll } from "../components/SmoothScrollProvider.jsx";
@@ -13,8 +13,6 @@ const description = [
 export function HeroSection({ sceneReady }) {
   const { scrollTo } = useSmoothScroll();
   const { scrollY } = useScroll();
-  const reduceMotion = useReducedMotion();
-  const titleY = useTransform(scrollY, [0, 600], [0, -120]);
   const [showDetails, setShowDetails] = useState(() => window.scrollY > 40);
 
   useMotionValueEvent(scrollY, "change", (position) => setShowDetails(position > 40));
@@ -22,7 +20,7 @@ export function HeroSection({ sceneReady }) {
   return (
     <section id="hero" className="hero-section">
       <HeroBackdrop ready={sceneReady} />
-      <motion.div className="hero-content" style={{ y: reduceMotion ? 0 : titleY }}>
+      <div className="hero-content">
         <p className="eyebrow hero-edition">Portfolio 2026</p>
         <h1 aria-label="Rupam Manna">
           {["RUPAM", "MANNA"].map((word, row) => (
@@ -66,7 +64,7 @@ export function HeroSection({ sceneReady }) {
             </dl>
           </div>
         )}
-      </motion.div>
+      </div>
     </section>
   );
 }
